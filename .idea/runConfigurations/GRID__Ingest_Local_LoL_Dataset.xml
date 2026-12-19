@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="GRID: Ingest Local LoL Dataset" type="js.build_tools.npm">
+    <package-json value="$PROJECT_DIR$/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="ingest:grid" />
+    </scripts>
+    <node-interpreter value="project" />
+    <envs>
+      <env name="STL_DATA_DIR" value="../cloud9/stl-hackathon-2026-grid-starter" />
+      <env name="GRID_CONCURRENCY" value="12" />
+    </envs>
+    <method v="2" />
+  </configuration>
+</component>
