@@ -1,0 +1,30 @@
+{
+  "name": "c9-fearless-warroom",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "C9 FEARLESS // WAR ROOM — Macro Scouting & Fearless Draft Management System for Cloud9 x JetBrains Sky's The Limit Hackathon 2026",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "ingest:grid": "node scripts/ingest-grid.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}

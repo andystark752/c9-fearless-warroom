@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/barlow-condensed-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+
+:root {
+  --bg-base: #090C12;
+  --bg-panel: #111622;
+  --bg-panel-elevated: #161D2D;
+  --border-cold: rgba(148, 163, 184, 0.14);
+  --border-active: rgba(0, 174, 239, 0.45);
+  --c9-blue: #00AEEF;
+  --warning-amber: #FFB020;
+  --collapse-crimson: #FF4655;
+  --text-primary: #E6EDF7;
+  --text-muted: #8B9BB4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(0, 174, 239, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 4%, rgba(255, 70, 85, 0.05), transparent 30%),
+    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: "Barlow Condensed", "Space Grotesk", sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.tactical-panel {
+  background: rgba(17, 22, 34, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-cold);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.tactical-panel-glow {
+  border-color: rgba(0, 174, 239, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(0, 174, 239, 0.14),
+    0 0 24px rgba(0, 174, 239, 0.08);
+}
+
+/* Fearless Draft locked champion desaturated diagonal hatch overlay */
+.fearless-locked {
+  position: relative;
+  filter: grayscale(1) brightness(0.72);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(9, 12, 18, 0.55) 0px,
+    rgba(9, 12, 18, 0.55) 4px,
+    rgba(22, 29, 45, 0.82) 4px,
+    rgba(22, 29, 45, 0.82) 10px
+  );
+  border-color: rgba(255, 176, 32, 0.28);
+}
+
+.champ-pick-blue {
+  border: 1.5px solid #00aeef;
+  box-shadow: 0 0 8px rgba(0, 174, 239, 0.38);
+}
+
+.champ-pick-red {
+  border: 1.5px solid #ff4655;
+  box-shadow: 0 0 8px rgba(255, 70, 85, 0.34);
+}
+
+.champ-portrait-ban {
+  filter: grayscale(70%) brightness(0.65);
+}
+
+.champ-portrait-locked {
+  filter: grayscale(100%) brightness(0.42);
+}
+
+.champ-ban-slash {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 1px),
+    #ff4655 calc(50% - 1px),
+    #ff4655 calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+}
+
+.champ-lock-hatch {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(9, 12, 18, 0.18) 0px,
+    rgba(9, 12, 18, 0.18) 3px,
+    rgba(9, 12, 18, 0.42) 3px,
+    rgba(9, 12, 18, 0.42) 7px
+  );
+}
+
+.champ-lock-badge {
+  pointer-events: none;
+  position: absolute;
+  right: 1px;
+  bottom: 11px;
+  border-radius: 2px;
+  background: #ffb020;
+  padding: 0 2px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 7px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #090c12;
+}
+
+.champ-monogram {
+  background: #111622;
+}
+
+@keyframes collapsePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 70, 85, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 14px 2px rgba(255, 70, 85, 0.35);
+  }
+}
+
+.collapse-badge-pulse {
+  animation: collapsePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.rift-path-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.6s linear infinite;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090C12;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 174, 239, 0.5);
+}
